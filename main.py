@@ -1,13 +1,12 @@
-from crear import crear_jugador, crear_palabra
+from extras import menu_extras
 
 def menu():
     print("===Juego Ahorcado===")
     salir = False
     while True:
         print("1) Jugar")
-        print("2) Judadores")
-        print("3) Extras")
-        print("4) Salir")
+        print("2) Extras") # Aquí podran administrar palabras creadas por los jugadores y los jugadores
+        print("3) Salir")
 
         opc = int(input("> "))
 
@@ -15,10 +14,8 @@ def menu():
             case 1:
                 print("Jugar")
             case 2:
-                crear_jugador()
+                menu_extras()
             case 3:
-                crear_palabra()
-            case 4:
                 salir = True
             case _:
                 print("Esta opción no existe")

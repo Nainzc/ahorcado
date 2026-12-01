@@ -1,15 +1,19 @@
-from jugador import Jugador, Palabra
+from models import Jugador, Palabra
 
-caracteres = ["!", "#", "$", ",", ";", ".", "-", "_", "(", ")", "/"]
+caracteres = ["!", "#", "$", ",", ";", ".", "-", "_", "(", ")", "/", "@", "?", "*"]
+
+palabras_sistema = [Palabra("GATO", "Fácil"), Palabra("COLLAR", "Normal"), Palabra("RASCACIELOS", "Dificil")]
+
+palabras_usuario = []
+
+jugadores = []
 
 def crear_jugador():
     print("===CREAR JUGADOR===")
     nombre = input("Nombre del jugador: ")
     creado = Jugador(nombre)
-    simbolo = input("Simbolo a ocupar(O/X):")
-    creado.set_simbolo(simbolo)
     print("Jugador creado correctamente.")
-    return
+    jugadores.append(creado)
 
 def crear_palabra():
     palabra = input("Palabra: ")
@@ -18,31 +22,31 @@ def crear_palabra():
         print("Palabra creada correctamnte")
         print("Calculando dificultad...")
         print("Dificultad asignada: ", asignar_dificultad(creado))
+        creado.set_creado_por("Usuario")
         print(creado.get_palabra())
+        palabras_usuario.append(creado)
 
 
 def validar_palabra(palabra):
+    valido = False
+    p = len(palabra)
+
     if palabra.isdigit():
         print("La palabra es incorrecta")
+    elif p <= 1:
+        print("La palabra no puede ser una letra o vacío. No se creo la palabra.")
     else:
-        p = len(palabra)
-        if p == 1:
-            print("La palabra no puede ser una letra. No se creo la palabra.")
-            valido = False
-        else:
-            valido = True
-            for caracter in caracteres:
-                for letra in palabra:
-                    if letra != caracter:
-                        continue
-                    else:
-                        print("La palabra contiene caracteres invalidos. No se guardo la palabra.")
-                        valido = False
-                        break
-                if not valido:
+        valido = True
+        for caracter in caracteres:
+            for letra in palabra:
+                if letra == caracter or letra.isdigit() or letra.isspace():
+                    valido = False
                     break
-                else:
-                    continue
+            if not valido:
+                break
+                
+        if not valido:
+            print("La palabra contiene caracteres invalidos. No se guardo la palabra.")
     return valido
 
 def asignar_dificultad(creado):

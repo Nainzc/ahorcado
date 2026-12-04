@@ -1,4 +1,7 @@
+from crear import palabras_usuario
 from extras import menu_extras
+from tabla import iniciar_Juego
+from crear import jugadores
 
 def menu():
     print("===Juego Ahorcado===")
@@ -12,7 +15,7 @@ def menu():
 
         match opc:
             case 1:
-                print("Jugar")
+                iniciar_Juego(palabras_usuario, jugadores)
             case 2:
                 menu_extras()
             case 3:

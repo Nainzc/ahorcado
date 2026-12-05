@@ -5,7 +5,7 @@ Juego desarrollado en Python en consola, permitiendo gestionar jugadores y palab
 # INTEGRANTES:
 
 - Braulio Naim Zamora Contreras
-- Samuel...
+- Samuel Galvez Tepetla
 
 # CARACTERISTICAS PRINCIPALES:
 

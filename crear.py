@@ -2,7 +2,7 @@ from models import Jugador, Palabra
 
 caracteres = ["!", "#", "$", ",", ";", ".", "-", "_", "(", ")", "/", "@", "?", "*"]
 
-palabras_sistema = [Palabra("GATO", "Fácil"), Palabra("COLLAR", "Normal"), Palabra("RASCACIELOS", "Dificil")]
+palabras_sistema = [Palabra("GATO", "FACIL"), Palabra("NOTA", "FACIL"), Palabra("COLLAR", "NORMAL"), Palabra("FIESTA", "NORMAL"), Palabra("RASCACIELOS", "DIFICIL"), Palabra("REPOSTERIA", "DIFICIL")]
 
 palabras_usuario = []
 
@@ -53,13 +53,13 @@ def asignar_dificultad(creado):
     palabra = creado.get_palabra()
     n = len(palabra)
     if n <=4:
-        dificultad = "Fácil"
+        dificultad = "FACIL"
         creado.set_dificultad(dificultad)
     elif n <=7:
-        dificultad= "Normal"
+        dificultad= "NORMAL"
         creado.set_dificultad(dificultad)
     else:
-        dificultad = "Dificil"
+        dificultad = "DIFICIL"
         creado.set_dificultad(dificultad)
         
     return dificultad

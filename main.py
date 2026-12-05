@@ -4,12 +4,12 @@ from tabla import iniciar_Juego
 from crear import jugadores
 
 def menu():
-    print("===Juego Ahorcado===")
     salir = False
     while True:
-        print("1) Jugar")
+        print("===Juego Ahorcado===")
+        print("1) Jugar") # Aquí seleccionan jugador y dificultad para empezar el juego
         print("2) Extras") # Aquí podran administrar palabras creadas por los jugadores y los jugadores
-        print("3) Salir")
+        print("3) Salir") # Salir del juego
 
         opc = int(input("> "))
 

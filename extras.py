@@ -11,8 +11,12 @@ def menu_extras():
         print("4) Ver jugadores creados")
         print("5) Volver")
 
-        opc = int(input("> "))
-        
+        try:
+            opc = int(input("> "))
+        except:
+            print("Opción inválida.")
+            continue
+
         match opc:
             case 1:
                 crear_palabra()

@@ -16,6 +16,7 @@ class Jugador:
     def set_puntaje(self):
         xpuntaje = self.__puntaje + 1
         self.__puntaje = xpuntaje
+        return self.__puntaje
 
     def get_nombre(self):
         return self.__nombre

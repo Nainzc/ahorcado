@@ -1,6 +1,6 @@
 from crear import palabras_usuario
 from extras import menu_extras
-from tabla import iniciar_Juego
+from tabla import iniciar_juego
 from crear import jugadores
 
 def menu():
@@ -15,7 +15,7 @@ def menu():
 
         match opc:
             case 1:
-                iniciar_Juego(palabras_usuario, jugadores)
+                iniciar_juego(palabras_usuario, jugadores)
             case 2:
                 menu_extras()
             case 3:

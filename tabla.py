@@ -1,7 +1,7 @@
 import random # Random nos permite escoger un número aleatorio en un rango establecido
 from crear import palabras_usuario, palabras_sistema, jugadores
 
-def mostrarJugadoresCreados(jugadores):
+def mostrar_jugadores_creados(jugadores):
    # Aquí se muestra un menu al usuario para que elija el jugador a ocupar
    while True:
       print("\n---jugadores registrados---")
@@ -23,7 +23,7 @@ def mostrarJugadoresCreados(jugadores):
          except:
             print("Número de jugador incorrecto.")
 
-def mostrarPalabrasCreadas(palabras_usuario):
+def mostrar_palabras_creadas(palabras_usuario):
    # Aquí se muestra un menu al usuario para que elija la dificultad a jugar,
    salir = False
    while True:
@@ -49,10 +49,10 @@ def mostrarPalabrasCreadas(palabras_usuario):
       if salir:
          return "SALIR"
 
-def iniciar_Juego(palabras_usuario, jugadores):
-   jugador_actual = mostrarJugadoresCreados(jugadores)
+def iniciar_juego(palabras_usuario, jugadores):
+   jugador_actual = mostrar_jugadores_creados(jugadores)
    if jugador_actual != "NO HAY JUGADORES":
-      dificultad = mostrarPalabrasCreadas(palabras_usuario)
+      dificultad = mostrar_palabras_creadas(palabras_usuario)
    else:
       print("Agrega al menos un jugador antes de iniciar el juego.")
       return
@@ -63,41 +63,41 @@ def iniciar_Juego(palabras_usuario, jugadores):
 
    # Aquí unimos las palabras del sistema y usuario en una sola lista para que el juego pueda escoger
    # con Random una palabra de cualquiera de las dos listas
-   palabrasJuntas = palabras_sistema + palabras_usuario
-   palabrasFiltradas = [palabra for palabra in palabrasJuntas if palabra.dificultad == dificultad]
+   palabras_juntas = palabras_sistema + palabras_usuario
+   palabras_filtradas = [palabra for palabra in palabras_juntas if palabra.dificultad == dificultad]
 
    # Si por alguna razón no hay palabras disponibles
    # se notifica y regresa al menú prinicipal
-   if not palabrasFiltradas:
+   if not palabras_filtradas:
       print("No hay palabras disponibles para la dificultad seleccionada.")
       return
 
    # Ocupamos random para escoger una palabra de la lista filtrada de forma aleatoria
-   palabraSecreta = random.choice(palabrasFiltradas).get_palabra().strip().upper()
-   letrasAdivinadas = []
+   palabra_secreta = random.choice(palabras_filtradas).get_palabra().strip().upper()
+   letras_adivinadas = []
    errores = 0
-   maxErrores = len(AHORCADO) - 1
+   max_errores = len(AHORCADO) - 1
 
    print("\n¡Comienza el juego del ahorcado!")
 
-   while errores <= maxErrores:
+   while errores <= max_errores:
       tablero = " ".join(
-        [letra if letra in letrasAdivinadas else "_" for letra in palabraSecreta]
+        [letra if letra in letras_adivinadas else "_" for letra in palabra_secreta]
      )
       print(f"\nPalabra: {tablero}")
-      print(f"Errores actuales: {errores} / {maxErrores}")
+      print(f"Errores actuales: {errores} / {max_errores}")
       print(AHORCADO[errores])
-      print("Letras usadas: ", letrasAdivinadas)
+      print("Letras usadas: ", letras_adivinadas)
 
       if "_" not in tablero:
-         print(f"\n¡Felicidades! Adivinaste la palabra: {palabraSecreta}")
+         print(f"\n¡Felicidades! Adivinaste la palabra: {palabra_secreta}")
          puntaje = jugador_actual.set_puntaje()
          print("El jugador ", jugador_actual.get_nombre(), "ha sumado un punto. Puntaje actual: ", puntaje)
          input("Presiona Enter para continuar...")
          break
 
-      if errores == maxErrores:
-         print(f"Has alcanzado el límite de fallos. La palabra era: {palabraSecreta}")
+      if errores == max_errores:
+         print(f"Has alcanzado el límite de fallos. La palabra era: {palabra_secreta}")
          input("Presiona Enter para continuar...")
          break
 
@@ -107,13 +107,13 @@ def iniciar_Juego(palabras_usuario, jugadores):
          print("Ingresa solo una letra válida.")
          continue
 
-      if intento in letrasAdivinadas:
+      if intento in letras_adivinadas:
          print("Ya intentaste esa letra.")
          continue
 
-      letrasAdivinadas.append(intento)
+      letras_adivinadas.append(intento)
 
-      if intento in palabraSecreta:
+      if intento in palabra_secreta:
          print("¡Buen tiro! La letra está en la palabra.")
       else:
          errores += 1
